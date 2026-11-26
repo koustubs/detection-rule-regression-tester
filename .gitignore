@@ -1,0 +1,17 @@
+# local notes, not part of the repo
+P19-SCOPING.md
+CLEANUP-LEDGER.md
+working.md
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+scratch/
+
+# dev runs, final runs are committed
+results/dev-*
+results/*.partial/
