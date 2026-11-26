@@ -1,15 +1,13 @@
-# Detection Rule Regression Tester
+# Detection Rule Regression Tester: runnable reporting subset
 
-This portfolio note summarizes a controlled experiment. I checked whether a small, labeled set of detection rules kept its intended behavior after conversion and execution in SQLite. I used a reference model to compare expected outcomes with actual query results, then repeated the same cases in a fresh database.
+This private transfer contains the passive reporting part of the project. It validates three profiles of synthetic counters, renders two aggregate tables, and compares the principal and recheck counters. It does not convert or execute rules, run detector controls, ingest telemetry, or verify a full evidence bundle. The numbers in the included fixture were invented for the demonstration and are not the historical results.
 
-| Check | Recorded outcome |
-| --- | ---: |
-| Rules and eligible fixture events | 12 and 245 |
-| Profiles and rule executions per campaign | 3 and 36 |
-| Decisions per campaign | 8,820 |
-| Baseline decisions matching their labels | 2,940 of 2,940 |
-| Corrected decisions matching their labels | 2,940 of 2,940 |
-| Deliberate test-control discrepancies | 444 expected, 0 unexpected |
-| Input and unsupported-case controls | 34 of 34 expected diagnoses |
+## Run offline
 
-The recheck repeated the same cases and agreed. It is not a second set of unique decisions. The observations apply to the labeled fixture corpus, selected rule semantics and measured SQLite environment, not to production telemetry or arbitrary rules. The labels and reference model are not independently authored. This is an aggregate-only write-up, not a runnable or independently reproducible release.
+Requires Python 3.11 or later. Pass a regular file containing synthetic aggregate counters.
+
+    python3 -I -B p19_report.py fixtures/synthetic-aggregate.json
+    python3 -I -B p19_report.py fixtures/synthetic-aggregate.json --format json
+    python3 -B -m unittest discover -s tests
+
+Exit status 0 means the counters agree, 1 means at least one profile differs, and 2 means invalid input. Recheck agreement refers to the counters only, not to equivalence of any underlying decisions.
