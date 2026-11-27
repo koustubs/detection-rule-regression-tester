@@ -1,0 +1,68 @@
+{
+ "adhoc": false,
+ "completion": "complete",
+ "contract_path": "experiments/contract.v1.json",
+ "contract_sha256": "f5f5893f7c049dfec543d4e49aeafcd82bd8ce735e7ee2279f1ad6e88da067f6",
+ "contract_version": "1",
+ "controls_ok": true,
+ "counts": {
+  "base_events": 60,
+  "boundary_events": 5,
+  "decisions": 8820,
+  "eligible_events": 245,
+  "invalid_event_controls": 16,
+  "invalid_rule_controls": 9,
+  "profiles": 3,
+  "rule_executions": 36,
+  "rules": 12,
+  "unsupported_controls": 9,
+  "variants": 180
+ },
+ "exit_code": 0,
+ "finished": {
+  "ist_date": "2026-11-10",
+  "utc": "2026-11-09T22:28:13Z"
+ },
+ "kind": "principal",
+ "profiles": [
+  "baseline",
+  "seeded_mapping_fault",
+  "corrected"
+ ],
+ "project": "P19",
+ "rechecks": null,
+ "run_id": "principal-20261109T222813Z-00932efc",
+ "runtime": {
+  "implementation": "CPython",
+  "lock_sha256": "fe5ca46cc069c163b233b36d9884bc12bb8527e22b44a4bc31a9f43832f61324",
+  "machine": "AMD64",
+  "packages": {
+   "pysigma": "2.0.3",
+   "pysigma-backend-sqlite": "2.1.1",
+   "pyyaml": "6.0.3"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.12",
+  "sqlite_runtime": "3.51.1"
+ },
+ "source": {
+  "git": {
+   "head": "2b98373af255d2cff45acf4d5970d3370877e5ce",
+   "source_clean": true
+  },
+  "tree": {
+   "file_count": 84,
+   "sha256": "f23dca0eb0069569c8168d2489613713c6cd147d24ca611865ce27b3d4217792"
+  }
+ },
+ "started": {
+  "ist_date": "2026-11-10",
+  "utc": "2026-11-09T22:28:13Z"
+ },
+ "verdict": "pass",
+ "worker": {
+  "killed_on_timeout": 0,
+  "reaped": true,
+  "started": 1
+ }
+}

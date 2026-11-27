@@ -1,0 +1,14 @@
+title: p19 U09 one of quantifier
+id: 8edb30a3-eed1-488b-884b-e90c3b6712f0
+status: test
+description: synthetic p19 lab rule, test material only
+author: p19 lab
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_a:
+        Image|endswith: '\probe.exe'
+    selection_b:
+        CommandLine|contains: '--lab-alpha'
+    condition: 1 of selection_*

@@ -1,0 +1,17 @@
+title: p19 R10 grouped alternatives and event code
+id: a07f576b-0e8a-46d3-a0f5-fb3c9cdb2541
+status: test
+description: synthetic p19 lab rule, test material only
+author: p19 lab
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    probe:
+        Image|endswith: '\probe.exe'
+    helper:
+        Image|endswith: '\helper.exe'
+    code:
+        EventID: 1
+    condition: (probe or helper) and code
+level: low

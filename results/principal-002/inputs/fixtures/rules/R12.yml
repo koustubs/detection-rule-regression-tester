@@ -1,0 +1,13 @@
+title: p19 R12 user null
+id: fac54942-227b-48d3-8200-50b89a7fa8d2
+status: test
+description: synthetic p19 lab rule, test material only
+author: p19 lab
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        User: null
+    condition: selection
+level: low

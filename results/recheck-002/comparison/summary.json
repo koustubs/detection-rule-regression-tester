@@ -1,0 +1,78 @@
+{
+ "correction": {
+  "agree_with_contract": true,
+  "agree_with_each_other": true,
+  "profiles": [
+   "baseline",
+   "corrected"
+  ]
+ },
+ "profiles": {
+  "baseline": {
+   "decisions_evaluated": 2940,
+   "decisions_total": 2940,
+   "duplicate_rows": 0,
+   "executions_completed": 12,
+   "executions_total": 12,
+   "expected_seeded_fn": 0,
+   "expected_seeded_fp": 0,
+   "not_evaluated": 0,
+   "pass": 2940,
+   "status_counts": {
+    "ok": 12
+   },
+   "unexpected_extra": 0,
+   "unexpected_missing": 0
+  },
+  "corrected": {
+   "decisions_evaluated": 2940,
+   "decisions_total": 2940,
+   "duplicate_rows": 0,
+   "executions_completed": 12,
+   "executions_total": 12,
+   "expected_seeded_fn": 0,
+   "expected_seeded_fp": 0,
+   "not_evaluated": 0,
+   "pass": 2940,
+   "status_counts": {
+    "ok": 12
+   },
+   "unexpected_extra": 0,
+   "unexpected_missing": 0
+  },
+  "seeded_mapping_fault": {
+   "decisions_evaluated": 2940,
+   "decisions_total": 2940,
+   "duplicate_rows": 0,
+   "executions_completed": 12,
+   "executions_total": 12,
+   "expected_seeded_fn": 340,
+   "expected_seeded_fp": 104,
+   "not_evaluated": 0,
+   "pass": 2496,
+   "status_counts": {
+    "ok": 12
+   },
+   "unexpected_extra": 0,
+   "unexpected_missing": 0
+  }
+ },
+ "seeded_control": {
+  "evaluated": true,
+  "exact": true,
+  "incomplete_rules": [],
+  "missing_from_observed": [],
+  "not_predicted": [],
+  "observed_pairs": 444,
+  "predicted_fn": 340,
+  "predicted_fp": 104,
+  "predicted_pairs": 444,
+  "profile": "seeded_mapping_fault",
+  "unaffected_rules_unchanged": {
+   "R04": true,
+   "R07": true,
+   "R09": true,
+   "R12": true
+  }
+ }
+}

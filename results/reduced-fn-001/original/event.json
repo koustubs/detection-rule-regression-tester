@@ -1,0 +1,14 @@
+{
+ "event_id": "E013",
+ "source": {
+  "product": "windows",
+  "category": "process_creation"
+ },
+ "fields": {
+  "EventID": 1,
+  "Image": "C:\\Lab\\probe.exe",
+  "ParentImage": "C:\\Lab\\other.exe",
+  "CommandLine": "probe.exe --lab-alpha",
+  "User": "LAB\\operator"
+ }
+}

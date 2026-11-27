@@ -1,0 +1,43 @@
+{
+ "contract_version": "1",
+ "unsupported_rules": {
+  "U01": {"construct": "modifier:re", "location": "detection.selection.CommandLine|re"},
+  "U02": {"construct": "modifier:exists", "location": "detection.selection.User|exists"},
+  "U03": {"construct": "correlation", "location": "correlation"},
+  "U04": {"construct": "non_ascii_literal", "location": "detection.selection.Image|endswith"},
+  "U05": {"construct": "modifier:cased", "location": "detection.selection.CommandLine|contains|cased"},
+  "U06": {"construct": "wildcard_pattern", "location": "detection.selection.Image"},
+  "U07": {"construct": "list_of_maps", "location": "detection.selection"},
+  "U08": {"construct": "unmapped_field", "location": "detection.selection.Hashes|contains"},
+  "U09": {"construct": "quantifier", "location": "detection.condition: 1 of selection_*"}
+ },
+ "invalid_rules": {
+  "X01": "malformed_yaml",
+  "X02": "duplicate_key",
+  "X03": "bad_rule_id",
+  "X04": "undefined_selection",
+  "X05": "bad_condition",
+  "X06": "yaml_alias_limit",
+  "X07": "yaml_tag",
+  "X08": "malformed_yaml",
+  "X09": "empty_value"
+ },
+ "invalid_events": {
+  "V01": "bad_type",
+  "V02": "bad_type",
+  "V03": "bad_type",
+  "V04": "bad_type",
+  "V05": "bad_type",
+  "V06": "non_ascii",
+  "V07": "unknown_field",
+  "V08": "missing_key",
+  "V09": "bad_source",
+  "V10": "bad_event_id",
+  "V11": "duplicate_event_id",
+  "V12": "malformed_json",
+  "V13": "duplicate_key",
+  "V14": "out_of_range",
+  "V15": "unknown_key",
+  "V16": "bad_noise"
+ }
+}

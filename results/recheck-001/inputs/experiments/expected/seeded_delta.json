@@ -1,0 +1,39 @@
+{
+ "contract_version": "1",
+ "profile": "seeded_mapping_fault",
+ "fault": "sigma Image is mapped to parent_image, every other mapping and the source gate stay the same",
+ "reads_as": {"Image": "ParentImage"},
+ "how_written": "by hand, deciding each Image rule on each in-scope event with the parent path in place of the image path. no converter output was used",
+ "unaffected_rules": ["R04", "R07", "R09", "R12"],
+ "false_negative": {
+  "R01": ["E001", "E002", "E012", "E013", "E019", "E020", "E024", "E041", "E042", "E053", "N01", "N04"],
+  "R02": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E019", "E020", "E024", "E041", "E042", "E043", "E053", "N01", "N04"],
+  "R03": ["E012"],
+  "R05": ["E001", "E002", "E012", "E013", "E017", "E019", "E020", "E021", "E023", "E024", "E041", "E042", "E053", "N01", "N04"],
+  "R06": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E041", "E042", "E043", "E053", "N01"],
+  "R08": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E019", "E020", "E024", "E041", "E042", "E043", "N01", "N04"],
+  "R10": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E017", "E041", "E042", "E043", "E053", "N01"],
+  "R11": ["E013", "E041", "E042", "E043", "N01", "N04"]
+ },
+ "false_positive": {
+  "R01": ["E010", "E011", "E060"],
+  "R02": ["E010", "E011", "E060"],
+  "R03": ["E004", "E007", "E008", "E010", "E015", "E016", "E043"],
+  "R05": ["E010", "E011", "E018"],
+  "R06": ["E010", "E011", "E060"],
+  "R08": ["E010", "E011", "E060"],
+  "R10": ["E010", "E011", "E018"],
+  "R11": ["E060"]
+ },
+ "witnesses": {
+  "false_negative": [
+   ["R11", "E013", "child image ends in probe.exe and has --lab-alpha, parent is other.exe"],
+   ["R02", "E012", "child image is probe.exe, there is no parent at all"]
+  ],
+  "false_positive": [
+   ["R08", "E011", "child image is other.exe and user is not empty, parent is probe.exe"],
+   ["R02", "E010", "image absent, parent is probe.exe"]
+  ]
+ },
+ "variants": "a variant keeps the delta of its base event. T01 and T02 do not touch detection values and T03 flips ascii case in image and parent alike, which the faulty query also compares without case"
+}

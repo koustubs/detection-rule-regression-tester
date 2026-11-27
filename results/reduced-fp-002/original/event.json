@@ -1,0 +1,14 @@
+{
+ "event_id": "E011",
+ "source": {
+  "product": "windows",
+  "category": "process_creation"
+ },
+ "fields": {
+  "EventID": 1,
+  "Image": "C:\\Lab\\other.exe",
+  "ParentImage": "C:\\Lab\\probe.exe",
+  "CommandLine": "other.exe --lab-run",
+  "User": "LAB\\operator"
+ }
+}

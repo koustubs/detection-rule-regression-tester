@@ -1,0 +1,12 @@
+title: p19 U03 correlation
+id: 951931a2-40f9-4016-a64d-f5e56c35d1f1
+status: test
+correlation:
+    type: event_count
+    rules:
+        - 89a0cf5c-6f30-4059-bea1-9a699c40d9ea
+    group-by:
+        - User
+    timespan: 5m
+    condition:
+        gte: 3

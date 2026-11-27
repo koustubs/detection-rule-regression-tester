@@ -1,0 +1,437 @@
+[
+ {
+  "control": "U01",
+  "expected": {
+   "construct": "modifier:re",
+   "location": "detection.selection.CommandLine|re"
+  },
+  "file": "fixtures/rules/unsupported/U01_re.yml",
+  "observed": {
+   "construct": "modifier:re",
+   "location": "detection.selection.CommandLine|re",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U02",
+  "expected": {
+   "construct": "modifier:exists",
+   "location": "detection.selection.User|exists"
+  },
+  "file": "fixtures/rules/unsupported/U02_exists.yml",
+  "observed": {
+   "construct": "modifier:exists",
+   "location": "detection.selection.User|exists",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U03",
+  "expected": {
+   "construct": "correlation",
+   "location": "correlation"
+  },
+  "file": "fixtures/rules/unsupported/U03_correlation.yml",
+  "observed": {
+   "construct": "correlation",
+   "location": "correlation",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U04",
+  "expected": {
+   "construct": "non_ascii_literal",
+   "location": "detection.selection.Image|endswith"
+  },
+  "file": "fixtures/rules/unsupported/U04_non_ascii.yml",
+  "observed": {
+   "construct": "non_ascii_literal",
+   "location": "detection.selection.Image|endswith",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U05",
+  "expected": {
+   "construct": "modifier:cased",
+   "location": "detection.selection.CommandLine|contains|cased"
+  },
+  "file": "fixtures/rules/unsupported/U05_cased.yml",
+  "observed": {
+   "construct": "modifier:cased",
+   "location": "detection.selection.CommandLine|contains|cased",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U06",
+  "expected": {
+   "construct": "wildcard_pattern",
+   "location": "detection.selection.Image"
+  },
+  "file": "fixtures/rules/unsupported/U06_wildcard.yml",
+  "observed": {
+   "construct": "wildcard_pattern",
+   "location": "detection.selection.Image",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U07",
+  "expected": {
+   "construct": "list_of_maps",
+   "location": "detection.selection"
+  },
+  "file": "fixtures/rules/unsupported/U07_list_of_maps.yml",
+  "observed": {
+   "construct": "list_of_maps",
+   "location": "detection.selection",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U08",
+  "expected": {
+   "construct": "unmapped_field",
+   "location": "detection.selection.Hashes|contains"
+  },
+  "file": "fixtures/rules/unsupported/U08_unmapped_field.yml",
+  "observed": {
+   "construct": "unmapped_field",
+   "location": "detection.selection.Hashes|contains",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "U09",
+  "expected": {
+   "construct": "quantifier",
+   "location": "detection.condition: 1 of selection_*"
+  },
+  "file": "fixtures/rules/unsupported/U09_one_of.yml",
+  "observed": {
+   "construct": "quantifier",
+   "location": "detection.condition: 1 of selection_*",
+   "status": "unsupported"
+  },
+  "ok": true,
+  "suite": "unsupported_rules"
+ },
+ {
+  "control": "X01",
+  "expected": "malformed_yaml",
+  "file": "fixtures/rules/invalid/X01_malformed.yml",
+  "observed": {
+   "detail": "while parsing a flow mapping in \"<unicode string>\", line 4, column 12: logsource: {product: windows, category: pro ... ^ expected ',' or '}', but got ':' in \"<unicode string>\", line 5, column 10: dete",
+   "reason": "malformed_yaml",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X02",
+  "expected": "duplicate_key",
+  "file": "fixtures/rules/invalid/X02_duplicate_key.yml",
+  "observed": {
+   "detail": "selection",
+   "reason": "duplicate_key",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X03",
+  "expected": "bad_rule_id",
+  "file": "fixtures/rules/invalid/X03_bad_rule_id.yml",
+  "observed": {
+   "detail": "'not-a-uuid'",
+   "reason": "bad_rule_id",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X04",
+  "expected": "undefined_selection",
+  "file": "fixtures/rules/invalid/X04_undefined_selection.yml",
+  "observed": {
+   "detail": "missing_filter",
+   "reason": "undefined_selection",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X05",
+  "expected": "bad_condition",
+  "file": "fixtures/rules/invalid/X05_bad_condition.yml",
+  "observed": {
+   "detail": "unexpected end",
+   "reason": "bad_condition",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X06",
+  "expected": "yaml_alias_limit",
+  "file": "fixtures/rules/invalid/X06_alias_bomb.yml",
+  "observed": {
+   "detail": "",
+   "reason": "yaml_alias_limit",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X07",
+  "expected": "yaml_tag",
+  "file": "fixtures/rules/invalid/X07_custom_tag.yml",
+  "observed": {
+   "detail": "tag:yaml.org,2002:python/object/apply:os.getcwd",
+   "reason": "yaml_tag",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X08",
+  "expected": "malformed_yaml",
+  "file": "fixtures/rules/invalid/X08_truncated.yml",
+  "observed": {
+   "detail": "while scanning a quoted scalar in \"<unicode string>\", line 7, column 25: Image|endswith: '\\pro ^ found unexpected end of stream in \"<unicode string>\", line 7, column 30: Image|endswith: '\\pro ^",
+   "reason": "malformed_yaml",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "X09",
+  "expected": "empty_value",
+  "file": "fixtures/rules/invalid/X09_empty_value.yml",
+  "observed": {
+   "detail": "detection.selection.Image",
+   "reason": "empty_value",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_rules"
+ },
+ {
+  "control": "V01",
+  "expected": "bad_type",
+  "file": "fixtures/events/invalid/V01_bool_event_code.jsonl",
+  "observed": {
+   "detail": "V00 EventID",
+   "reason": "bad_type",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V02",
+  "expected": "bad_type",
+  "file": "fixtures/events/invalid/V02_string_event_code.jsonl",
+  "observed": {
+   "detail": "V00 EventID",
+   "reason": "bad_type",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V03",
+  "expected": "bad_type",
+  "file": "fixtures/events/invalid/V03_float_event_code.jsonl",
+  "observed": {
+   "detail": "V00 EventID",
+   "reason": "bad_type",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V04",
+  "expected": "bad_type",
+  "file": "fixtures/events/invalid/V04_array_image.jsonl",
+  "observed": {
+   "detail": "V00 Image",
+   "reason": "bad_type",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V05",
+  "expected": "bad_type",
+  "file": "fixtures/events/invalid/V05_object_user.jsonl",
+  "observed": {
+   "detail": "V00 User",
+   "reason": "bad_type",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V06",
+  "expected": "non_ascii",
+  "file": "fixtures/events/invalid/V06_non_ascii_text.jsonl",
+  "observed": {
+   "detail": "V00 CommandLine",
+   "reason": "non_ascii",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V07",
+  "expected": "unknown_field",
+  "file": "fixtures/events/invalid/V07_unknown_field.jsonl",
+  "observed": {
+   "detail": "V00 Hashes",
+   "reason": "unknown_field",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V08",
+  "expected": "missing_key",
+  "file": "fixtures/events/invalid/V08_missing_source.jsonl",
+  "observed": {
+   "detail": "source",
+   "reason": "missing_key",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V09",
+  "expected": "bad_source",
+  "file": "fixtures/events/invalid/V09_bad_source_role.jsonl",
+  "observed": {
+   "detail": "V00 product",
+   "reason": "bad_source",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V10",
+  "expected": "bad_event_id",
+  "file": "fixtures/events/invalid/V10_bad_event_id.jsonl",
+  "observed": {
+   "detail": "'E 01'",
+   "reason": "bad_event_id",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V11",
+  "expected": "duplicate_event_id",
+  "file": "fixtures/events/invalid/V11_duplicate_event_id.jsonl",
+  "observed": {
+   "detail": "V00",
+   "reason": "duplicate_event_id",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V12",
+  "expected": "malformed_json",
+  "file": "fixtures/events/invalid/V12_truncated.jsonl",
+  "observed": {
+   "detail": "Unterminated string starting at: line 1 column 121 (char 120)",
+   "reason": "malformed_json",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V13",
+  "expected": "duplicate_key",
+  "file": "fixtures/events/invalid/V13_duplicate_json_key.jsonl",
+  "observed": {
+   "detail": "event_id",
+   "reason": "duplicate_key",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V14",
+  "expected": "out_of_range",
+  "file": "fixtures/events/invalid/V14_event_code_range.jsonl",
+  "observed": {
+   "detail": "V00 EventID",
+   "reason": "out_of_range",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V15",
+  "expected": "unknown_key",
+  "file": "fixtures/events/invalid/V15_unknown_top_key.jsonl",
+  "observed": {
+   "detail": "extra",
+   "reason": "unknown_key",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ },
+ {
+  "control": "V16",
+  "expected": "bad_noise",
+  "file": "fixtures/events/invalid/V16_nested_noise.jsonl",
+  "observed": {
+   "detail": "V00 meta",
+   "reason": "bad_noise",
+   "status": "input_error"
+  },
+  "ok": true,
+  "suite": "invalid_events"
+ }
+]

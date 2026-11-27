@@ -1,0 +1,15 @@
+{
+ "version": "1",
+ "ignored": ["run_id", "started", "finished", "elapsed_ms", "progress_calls", "bundle path"],
+ "compared": [
+  "rule and profile bindings with their sha256",
+  "sql text byte for byte",
+  "conversion status, error and warnings",
+  "execution status and error",
+  "returned event id list as a sorted multiset",
+  "ingested rows and their sqlite types",
+  "control diagnoses",
+  "derived summary counts"
+ ],
+ "note": "two runs agree only when every compared item is equal. a sql text difference is reported even if both queries return the same ids"
+}

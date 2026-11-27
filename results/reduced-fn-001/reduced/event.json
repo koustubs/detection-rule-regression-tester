@@ -1,0 +1,10 @@
+{
+ "event_id": "E013",
+ "source": {
+  "product": "windows",
+  "category": "process_creation"
+ },
+ "fields": {
+  "Image": "\\probe.exe"
+ }
+}

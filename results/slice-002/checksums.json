@@ -1,0 +1,17 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "config/baseline.yml": "4d9cd04759ab80e8df8e157bcb048674dc260f9b4b44c97268b8f1a1a76404ce",
+  "config/corrected.yml": "2e82f6b88111631e6821d09ce5176629f332a96e7b51222501450173c71d5d42",
+  "config/ddl.sql": "e28bd1f38ded7936861f362bf8271332cf8bb9e8f69246cb8489ad0ac7ebfa3d",
+  "config/seeded_mapping_fault.yml": "c2691a0e352f8ca896b2a31d806d5a07437e0cd87b2d8ecad24a3b9004303894",
+  "events.sqlite": "d1dd521d2ae89a66fd22c58b21ba395a93b5d934c13254c4e9c2a565b3184a71",
+  "ingestion.json": "e299cb3af41e2b99e76947b130d6f78dda1a2668de4cfc21075669d376e2b819",
+  "inputs/R02.yml": "29b0728cec2a020501d2bd61a17b19abcc789518de5b0b988bb690ec7427dec7",
+  "inputs/events.jsonl": "11604ce30da5f8bbd919f2cf00fec388ad733ab69de51cf55d85395d04c7b35a",
+  "queries/baseline.sql": "06d475377912915f82125c2a46948b00d2bf43cdd02f5a07774094f07349a51d",
+  "queries/corrected.sql": "06d475377912915f82125c2a46948b00d2bf43cdd02f5a07774094f07349a51d",
+  "queries/seeded_mapping_fault.sql": "252512b3c50f58793cbb80d248c82db2e7318992fd6a8c05e95ce85357c83787",
+  "slice.json": "13f7d12b7dcc8b84dae1df717258ef991eba835666b30a5cb569b370958ed5cd"
+ }
+}

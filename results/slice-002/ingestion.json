@@ -1,0 +1,74 @@
+{
+ "integrity_check": "ok",
+ "journal_mode": "delete",
+ "row_count": 3,
+ "rows": [
+  {
+   "types": {
+    "command_line": "null",
+    "event_code": "integer",
+    "event_id": "text",
+    "image": "text",
+    "parent_image": "text",
+    "source_category": "text",
+    "source_product": "text",
+    "user_name": "null"
+   },
+   "values": {
+    "command_line": null,
+    "event_code": 1,
+    "event_id": "S-NEG",
+    "image": "C:\\Lab\\other.exe",
+    "parent_image": "C:\\Lab\\probe.exe",
+    "source_category": "process_creation",
+    "source_product": "windows",
+    "user_name": null
+   }
+  },
+  {
+   "types": {
+    "command_line": "null",
+    "event_code": "integer",
+    "event_id": "text",
+    "image": "text",
+    "parent_image": "text",
+    "source_category": "text",
+    "source_product": "text",
+    "user_name": "null"
+   },
+   "values": {
+    "command_line": null,
+    "event_code": 1,
+    "event_id": "S-OUT",
+    "image": "C:\\Lab\\probe.exe",
+    "parent_image": "C:\\Lab\\probe.exe",
+    "source_category": "process_creation",
+    "source_product": "linux",
+    "user_name": null
+   }
+  },
+  {
+   "types": {
+    "command_line": "null",
+    "event_code": "integer",
+    "event_id": "text",
+    "image": "text",
+    "parent_image": "text",
+    "source_category": "text",
+    "source_product": "text",
+    "user_name": "null"
+   },
+   "values": {
+    "command_line": null,
+    "event_code": 1,
+    "event_id": "S-POS",
+    "image": "C:\\Lab\\probe.exe",
+    "parent_image": "C:\\Lab\\launcher.exe",
+    "source_category": "process_creation",
+    "source_product": "windows",
+    "user_name": null
+   }
+  }
+ ],
+ "schema_sql": "CREATE TABLE events (\n  event_id TEXT NOT NULL PRIMARY KEY,\n  source_product TEXT NOT NULL,\n  source_category TEXT NOT NULL,\n  event_code INTEGER,\n  image TEXT COLLATE NOCASE,\n  parent_image TEXT COLLATE NOCASE,\n  command_line TEXT COLLATE NOCASE,\n  user_name TEXT COLLATE NOCASE\n) STRICT"
+}

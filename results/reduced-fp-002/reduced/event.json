@@ -1,0 +1,10 @@
+{
+ "event_id": "E011",
+ "source": {
+  "product": "windows",
+  "category": "process_creation"
+ },
+ "fields": {
+  "ParentImage": "\\probe.exe"
+ }
+}

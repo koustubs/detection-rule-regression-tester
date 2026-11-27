@@ -1,0 +1,12 @@
+title: p19 U02 exists
+id: 2ab6a0d5-cdac-4a1f-82ce-933e48200717
+status: test
+description: synthetic p19 lab rule, test material only
+author: p19 lab
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        User|exists: true
+    condition: selection

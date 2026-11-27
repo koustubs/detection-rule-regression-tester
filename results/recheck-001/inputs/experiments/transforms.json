@@ -1,0 +1,30 @@
+{
+ "version": "1",
+ "T01": {
+  "name": "reorder_keys",
+  "applies_to": "every valid base event",
+  "how": "write the record again with key order reversed at every object level, values untouched",
+  "why_same_decision": "json objects have no order and the projection reads keys by name"
+ },
+ "T02": {
+  "name": "add_noise",
+  "applies_to": "every valid base event",
+  "noise": {"batch": 7, "collector": "lab-agent-2"},
+  "how": "add these members to the noise object, creating it if missing",
+  "why_same_decision": "noise is never put in the table and no rule names it"
+ },
+ "T03": {
+  "name": "ascii_case_flip",
+  "applies_to": "valid base events where at least one text detection field has an ascii letter",
+  "fields": ["Image", "ParentImage", "CommandLine", "User"],
+  "how": "swap upper and lower case of ascii letters in those fields only. event_id, source and EventID are left alone",
+  "why_same_decision": "the default profile compares text ignoring ascii case, and the seeded query compares parent_image the same way"
+ },
+ "boundary_edits": [
+  {"event_id": "N01", "base": "E042", "edit": "removed the required --lab-beta token", "changes": ["R07"]},
+  {"event_id": "N02", "base": "E001", "edit": "image suffix .exe changed to .com", "changes": ["R01", "R02", "R05", "R06", "R08", "R10"]},
+  {"event_id": "N03", "base": "E032", "edit": "space put inside --lab-beta", "changes": ["R07"]},
+  {"event_id": "N04", "base": "E041", "edit": "EventID 1 changed to 2", "changes": ["R06", "R09", "R10"]},
+  {"event_id": "N05", "base": "E042", "edit": "source switched to windows network_connection", "changes": ["R01", "R02", "R03", "R05", "R06", "R07", "R08", "R09", "R10", "R11"]}
+ ]
+}

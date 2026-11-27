@@ -1,0 +1,12 @@
+title: p19 U06 user wildcard
+id: 7d631f31-debb-438b-97c8-7896af08b139
+status: test
+description: synthetic p19 lab rule, test material only
+author: p19 lab
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image: 'C:\Lab\*.exe'
+    condition: selection

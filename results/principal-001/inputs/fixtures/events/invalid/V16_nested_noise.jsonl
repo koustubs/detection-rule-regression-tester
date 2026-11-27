@@ -1,0 +1,1 @@
+{"event_id": "V00", "source": {"product": "windows", "category": "process_creation"}, "fields": {"EventID": 1, "Image": "C:\\Lab\\probe.exe"}, "noise": {"meta": {"a": 1}}}

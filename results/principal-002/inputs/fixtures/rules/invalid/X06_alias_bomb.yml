@@ -1,0 +1,12 @@
+title: p19 X06 alias bomb
+id: 646cac53-470f-4094-a4fc-8bfe4df42f2c
+status: test
+logsource: {product: windows, category: process_creation}
+description: &a [x, x, x, x, x, x, x, x]
+tags: &b [*a, *a, *a, *a, *a, *a, *a, *a]
+references: &c [*b, *b, *b, *b, *b, *b, *b, *b]
+falsepositives: [*c, *c, *c, *c, *c, *c, *c, *c]
+detection:
+    selection:
+        Image|endswith: '\probe.exe'
+    condition: selection

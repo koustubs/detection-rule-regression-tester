@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p19sre"
+version = "0.1.0"
+description = "semantic regression checks for sigma rules converted to sqlite"
+requires-python = ">=3.11"
+dependencies = [
+    "pysigma==2.0.3",
+    "pysigma-backend-sqlite==2.1.1",
+    "pyyaml==6.0.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+p19 = "p19sre.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

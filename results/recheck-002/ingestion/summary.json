@@ -1,0 +1,8 @@
+{
+ "integrity_check": "ok",
+ "journal_mode": "delete",
+ "projection_sha256": "c93cb962e9e13d6af0a2eb6b64bcfa2fe6738677fa388b4f44853e11a3e4e78d",
+ "row_count": 245,
+ "schema_sql": "CREATE TABLE events (\n  event_id TEXT NOT NULL PRIMARY KEY,\n  source_product TEXT NOT NULL,\n  source_category TEXT NOT NULL,\n  event_code INTEGER,\n  image TEXT COLLATE NOCASE,\n  parent_image TEXT COLLATE NOCASE,\n  command_line TEXT COLLATE NOCASE,\n  user_name TEXT COLLATE NOCASE\n) STRICT",
+ "sqlite_sha256": "a46d393e49ba5a45c2c30c849715037b5dd4237bca72ba5ac7442680874340dd"
+}

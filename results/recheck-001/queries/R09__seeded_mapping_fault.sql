@@ -1,0 +1,1 @@
+SELECT * FROM events WHERE (source_product='windows' AND source_category LIKE 'process\_creation' ESCAPE '\') AND (event_code=1 AND (NOT COALESCE((user_name LIKE 'LAB\\allowlisted' ESCAPE '\'), 0)))

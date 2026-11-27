@@ -1,0 +1,34 @@
+name: p19 baseline
+priority: 10
+transformations:
+  - id: source_gate
+    type: add_condition
+    conditions:
+      source_product: windows
+      source_category: process_creation
+    rule_conditions:
+      - type: logsource
+        product: windows
+        category: process_creation
+  - id: outside_core_logsource
+    type: rule_failure
+    message: logsource outside the p19 core
+    rule_conditions:
+      - type: logsource
+        product: windows
+        category: process_creation
+    rule_cond_not: true
+  - id: unmapped_field
+    type: detection_item_failure
+    message: detection field has no mapping in the p19 core
+    field_name_conditions:
+      - type: exclude_fields
+        fields: [EventID, Image, ParentImage, CommandLine, User, source_product, source_category]
+  - id: field_map
+    type: field_name_mapping
+    mapping:
+      EventID: event_code
+      Image: image
+      ParentImage: parent_image
+      CommandLine: command_line
+      User: user_name

@@ -1,0 +1,17 @@
+title: p19 R11 all of selection prefix
+id: aaef38c2-d649-461a-b913-62a9cb2571e5
+status: test
+description: synthetic p19 lab rule, test material only
+author: p19 lab
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: '\probe.exe'
+    selection_cmd:
+        CommandLine|contains: '--lab-alpha'
+    filter_user:
+        User: 'LAB\operator'
+    condition: all of selection_*
+level: low

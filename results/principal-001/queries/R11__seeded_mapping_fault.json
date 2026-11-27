@@ -1,0 +1,47 @@
+{
+ "conversion": {
+  "error": null,
+  "query_count": 1,
+  "sql_sha256": "489a409bc64b42c3c9149e17dbf05ca39f3c74a7bc62cd111b11c348a57caef9",
+  "status": "ok",
+  "warnings": []
+ },
+ "converter_options": {
+  "collate_nocase": false,
+  "table": "events"
+ },
+ "error": null,
+ "execution": {
+  "columns": [
+   "event_id",
+   "source_product",
+   "source_category",
+   "event_code",
+   "image",
+   "parent_image",
+   "command_line",
+   "user_name"
+  ],
+  "elapsed_ms": 0.466,
+  "error": null,
+  "progress_calls": 2,
+  "returned_ids": [
+   "E014",
+   "E060",
+   "E014.T01",
+   "E014.T02",
+   "E014.T03",
+   "E060.T01",
+   "E060.T02",
+   "E060.T03"
+  ],
+  "status": "ok"
+ },
+ "pipeline_path": "experiments/profiles/seeded_mapping_fault.yml",
+ "pipeline_sha256": "c2691a0e352f8ca896b2a31d806d5a07437e0cd87b2d8ecad24a3b9004303894",
+ "profile": "seeded_mapping_fault",
+ "rule": "R11",
+ "rule_path": "fixtures/rules/R11.yml",
+ "rule_sha256": "274876f7bb658abe6afad1bca369aad2d4d2669f08f443d8898bf73ff3a49255",
+ "status": "ok"
+}

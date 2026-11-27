@@ -1,0 +1,19 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "attempts.jsonl": "c94699bea76ea27e75d7e5a7f28efdb855d1c1ee20f884331086146f33bc730c",
+  "manifest.json": "85a6208b14feb772d47568023cf0027172c0d33898cb5bc9b59e8db1da83bc18",
+  "original/event.json": "1058d92cbbc4f1c4b92321724f9d4c51d18bd81b32ce1e8c98cf60da83908b25",
+  "original/queries/baseline.sql": "fc6f10305724df8217766d9cdc2206c3b7cda8deeda52b89fe08b5389a9c531f",
+  "original/queries/corrected.sql": "fc6f10305724df8217766d9cdc2206c3b7cda8deeda52b89fe08b5389a9c531f",
+  "original/queries/seeded.sql": "2e62cec256453639d9608b8ee0437a6a2e66b367a4d1c594ae79db4f797eee1d",
+  "original/rule.yml": "77e43c38c69033316684b0c5296acb2d167035e9fae35eefdb01a2dc4fce2d73",
+  "reduced/event.json": "995ee1272a386e2fcdba3cd9c90df7ebaecff2665ea444e79c0c03817f98e452",
+  "reduced/events.sqlite": "4bc325ae36d70b5334a65d7663e6d26326f0c8f3275254b2eb222b744737fecd",
+  "reduced/queries/baseline.sql": "06d475377912915f82125c2a46948b00d2bf43cdd02f5a07774094f07349a51d",
+  "reduced/queries/corrected.sql": "06d475377912915f82125c2a46948b00d2bf43cdd02f5a07774094f07349a51d",
+  "reduced/queries/seeded.sql": "252512b3c50f58793cbb80d248c82db2e7318992fd6a8c05e95ce85357c83787",
+  "reduced/rule.yml": "6ac890335181be1da7f8d64144fb830174869c19f024ce0adb369d36420cb639",
+  "replay.json": "ecb0af95569d0151fea453d72bc41464f5a16e40a717b64ef5955413e7a2284a"
+ }
+}

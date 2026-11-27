@@ -1,0 +1,91 @@
+{
+ "contract_version": "1",
+ "universe": "every valid event in fixtures/events/base.jsonl and fixtures/events/boundary_edits.jsonl. an event that is not in a rule's match list is an expected nonmatch for that rule",
+ "written": "by hand before any campaign run, from semantics.md and the raw events only",
+ "rules": {
+  "R01": {
+   "match": ["E001", "E002", "E012", "E013", "E014", "E019", "E020", "E024", "E041", "E042", "E053", "N01", "N04"],
+   "witnesses": {
+    "positive": {"E001": "exact path", "E002": "ascii case variant of the whole path", "E012": "image matches and there is no parent", "E013": "image matches while parent is other.exe"},
+    "negative": {"E003": "different filename probe2.exe", "E010": "only the parent is probe.exe, image absent", "E011": "parent is probe.exe, image is other.exe", "E054": "fields match but source is linux"}
+   }
+  },
+  "R02": {
+   "match": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E014", "E019", "E020", "E024", "E041", "E042", "E043", "E053", "N01", "N04"],
+   "witnesses": {
+    "positive": {"E004": "other drive still ends in \\probe.exe", "E006": "subdirectory", "E007": "extra leading text does not matter for a suffix", "E043": "upper case token and other folder"},
+    "negative": {"E005": "appended .bak suffix", "E009": "inner space makes it probe .exe", "E011": "parent only match", "E003": "probe2.exe"}
+   }
+  },
+  "R03": {
+   "match": ["E001", "E002", "E003", "E005", "E006", "E009", "E011", "E012", "E013", "E014", "E017", "E018", "E019", "E020", "E021", "E022", "E023", "E024", "E025", "E026", "E027", "E028", "E029", "E030", "E031", "E032", "E033", "E034", "E035", "E036", "E037", "E038", "E039", "E040", "E041", "E042", "E044", "E045", "E046", "E047", "E048", "E049", "E050", "E051", "E052", "E053", "E060", "N01", "N02", "N03", "N04"],
+   "witnesses": {
+    "positive": {"E002": "lower case c:\\lab\\ prefix", "E005": "appended suffix keeps the prefix", "E011": "other.exe still under C:\\Lab\\", "E009": "inner space later in the path"},
+    "negative": {"E004": "D: root", "E007": "extra leading x", "E008": "C:\\Labs\\ is not C:\\Lab\\", "E010": "image absent", "E015": "explicit null image", "E016": "empty image"}
+   }
+  },
+  "R04": {
+   "match": ["E025", "E026", "E030", "E031"],
+   "witnesses": {
+    "positive": {"E025": "literal %stage_1", "E026": "upper case STAGE", "E030": "%stage_10 contains it", "E031": "quotes elsewhere in the line"},
+    "negative": {"E027": "no percent sign", "E028": "X where the % is, would match if % acted as a wildcard", "E029": "X where the _ is, would match if _ acted as a wildcard", "E054": "matches but linux source"}
+   }
+  },
+  "R05": {
+   "match": ["E001", "E002", "E012", "E013", "E014", "E017", "E019", "E020", "E021", "E023", "E024", "E041", "E042", "E053", "E060", "N01", "N04"],
+   "witnesses": {
+    "positive": {"E001": "first alternative", "E017": "second alternative", "E021": "second alternative with null EventID, R05 does not look at EventID", "E002": "case variant of the first"},
+    "negative": {"E003": "neither alternative", "E015": "null image", "E018": "parent is helper.exe but image is other.exe", "E056": "helper.exe but file_event source"}
+   }
+  },
+  "R06": {
+   "match": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E014", "E041", "E042", "E043", "E053", "N01"],
+   "witnesses": {
+    "positive": {"E001": "both halves", "E043": "both halves, other folder", "E004": "both halves, other drive", "E014": "both halves, parent also probe"},
+    "negative": {"E019": "image half only, EventID 2", "E020": "image half only, EventID absent", "E022": "EventID 1 half only", "E024": "EventID 4688"}
+   }
+  },
+  "R07": {
+   "match": ["E032", "E033", "E036", "E037", "E042"],
+   "witnesses": {
+    "positive": {"E032": "alpha then beta", "E033": "beta then alpha", "E036": "tokens glued together, both substrings still there", "E037": "mixed case"},
+    "negative": {"E034": "alpha only", "E035": "beta only", "E040": "space inside -- lab-beta breaks the token", "E038": "command line absent", "E039": "alpha with gamma"}
+   }
+  },
+  "R08": {
+   "match": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E014", "E019", "E020", "E024", "E041", "E042", "E043", "E046", "E053", "N01", "N04"],
+   "witnesses": {
+    "positive": {"E001": "image branch only", "E046": "empty user branch only", "E053": "both branches", "E043": "image branch with null user"},
+    "negative": {"E044": "user absent is not empty text", "E045": "user null is not empty text", "E047": "single space is not empty", "E022": "neither branch"}
+   }
+  },
+  "R09": {
+   "match": ["E001", "E002", "E003", "E004", "E005", "E006", "E007", "E008", "E009", "E010", "E011", "E012", "E013", "E014", "E015", "E016", "E017", "E018", "E022", "E025", "E026", "E027", "E028", "E029", "E030", "E031", "E032", "E033", "E034", "E035", "E036", "E037", "E038", "E039", "E040", "E041", "E042", "E043", "E044", "E045", "E046", "E047", "E050", "E051", "E053", "E060", "N01", "N02", "N03"],
+   "witnesses": {
+    "positive": {"E044": "user absent, filter is false so the event stays", "E045": "user null, same", "E050": "trailing space makes a different user", "E051": "apostrophe in the user", "E046": "empty user"},
+    "negative": {"E048": "allowlisted user", "E049": "case variant of the allowlisted user", "E052": "allowlisted user with EventID 2", "E020": "EventID absent", "E019": "EventID 2"}
+   }
+  },
+  "R10": {
+   "match": ["E001", "E002", "E004", "E006", "E007", "E008", "E012", "E013", "E014", "E017", "E041", "E042", "E043", "E053", "E060", "N01"],
+   "witnesses": {
+    "positive": {"E001": "probe and EventID 1", "E017": "helper and EventID 1", "E060": "helper and EventID 1, parent is probe", "E043": "probe in other folder"},
+    "negative": {"E019": "probe with EventID 2, would match if it was grouped as probe or (helper and code)", "E023": "helper with EventID 2", "E022": "EventID 1 only", "E021": "helper with null EventID"}
+   }
+  },
+  "R11": {
+   "match": ["E013", "E014", "E041", "E042", "E043", "N01", "N04"],
+   "witnesses": {
+    "positive": {"E013": "both selections", "E041": "both selections", "E042": "user analyst, would fail if filter_user got pulled into the all of expansion", "E043": "user null, same reason"},
+    "negative": {"E001": "image selection only", "E034": "command selection only", "E060": "command token with helper image", "E032": "runner with both tokens"}
+   }
+  },
+  "R12": {
+   "match": ["E015", "E020", "E043", "E044", "E045"],
+   "witnesses": {
+    "positive": {"E044": "user omitted", "E045": "explicit null", "E015": "omitted, image also null", "E020": "explicit null, no EventID"},
+    "negative": {"E046": "empty text", "E047": "single space", "E048": "nonempty user", "E059": "user omitted but linux source"}
+   }
+  }
+ }
+}

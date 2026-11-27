@@ -1,0 +1,21 @@
+{
+ "max_condition_depth": 16,
+ "max_condition_tokens": 64,
+ "max_event_line_bytes": 4096,
+ "max_events": 500,
+ "max_evidence_file_bytes": 16777216,
+ "max_file_bytes": 65536,
+ "max_noise_members": 8,
+ "max_result_rows": 500,
+ "max_rules": 32,
+ "max_sql_bytes": 8192,
+ "max_text_len": 512,
+ "max_yaml_aliases": 16,
+ "max_yaml_depth": 16,
+ "max_yaml_nodes": 4000,
+ "progress_budget_calls": 100000,
+ "progress_interval_ops": 1000,
+ "query_timeout_s": 30,
+ "reducer_attempts": 300,
+ "worker_start_s": 120
+}

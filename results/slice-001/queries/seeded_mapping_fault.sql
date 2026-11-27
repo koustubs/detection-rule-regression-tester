@@ -1,0 +1,1 @@
+SELECT * FROM events WHERE (source_product='windows' AND source_category LIKE 'process\_creation' ESCAPE '\') AND parent_image LIKE '%\\probe.exe' ESCAPE '\'

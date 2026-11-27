@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: install from the lock
+        run: |
+          python -m pip install --require-hashes -r requirements.lock
+          python -m pip install --no-deps --no-build-isolation -e .
+      - name: doctor
+        run: p19 doctor --probes
+      - name: tests
+        run: python -m pytest -q
+
+  campaign:
+    runs-on: ubuntu-24.04
+    needs: tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: install from the lock
+        run: |
+          python -m pip install --require-hashes -r requirements.lock
+          python -m pip install --no-deps --no-build-isolation -e .
+      - name: contract
+        run: p19 validate-contract --contract experiments/contract.v1.json
+      - name: principal run and recheck
+        run: |
+          p19 run --contract experiments/contract.v1.json --out ci/principal
+          p19 recheck --from ci/principal --out ci/recheck
+          p19 reduce --run ci/principal --direction false-negative --out ci/reduced-fn
+          p19 reduce --run ci/principal --direction false-positive --out ci/reduced-fp
+      - name: offline verify
+        run: |
+          p19 verify ci/principal
+          p19 verify ci/recheck
+          p19 verify ci/reduced-fn
+          p19 verify ci/reduced-fp
+          p19 report --principal ci/principal --recheck ci/recheck --reduced ci/reduced-fn ci/reduced-fp --out ci/report
+      - name: verify the committed results
+        run: |
+          for d in results/principal-002 results/recheck-002 results/reduced-fn-002 results/reduced-fp-002; do
+            if [ -d "$d" ]; then p19 verify "$d"; fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: ci-campaign
+          path: ci
+          if-no-files-found: warn
+          retention-days: 14

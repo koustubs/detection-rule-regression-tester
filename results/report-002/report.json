@@ -1,0 +1,122 @@
+{
+ "decoys_returned": 0,
+ "generated": {
+  "ist_date": "2026-11-10",
+  "utc": "2026-11-10T10:58:45Z"
+ },
+ "principal": "principal-20261110T105836Z-39d6c327",
+ "profiles": {
+  "baseline": {
+   "decisions_evaluated": 2940,
+   "decisions_total": 2940,
+   "duplicate_rows": 0,
+   "executions_completed": 12,
+   "executions_total": 12,
+   "expected_seeded_fn": 0,
+   "expected_seeded_fp": 0,
+   "not_evaluated": 0,
+   "pass": 2940,
+   "status_counts": {
+    "ok": 12
+   },
+   "unexpected_extra": 0,
+   "unexpected_missing": 0
+  },
+  "corrected": {
+   "decisions_evaluated": 2940,
+   "decisions_total": 2940,
+   "duplicate_rows": 0,
+   "executions_completed": 12,
+   "executions_total": 12,
+   "expected_seeded_fn": 0,
+   "expected_seeded_fp": 0,
+   "not_evaluated": 0,
+   "pass": 2940,
+   "status_counts": {
+    "ok": 12
+   },
+   "unexpected_extra": 0,
+   "unexpected_missing": 0
+  },
+  "seeded_mapping_fault": {
+   "decisions_evaluated": 2940,
+   "decisions_total": 2940,
+   "duplicate_rows": 0,
+   "executions_completed": 12,
+   "executions_total": 12,
+   "expected_seeded_fn": 340,
+   "expected_seeded_fp": 104,
+   "not_evaluated": 0,
+   "pass": 2496,
+   "status_counts": {
+    "ok": 12
+   },
+   "unexpected_extra": 0,
+   "unexpected_missing": 0
+  }
+ },
+ "recheck": "recheck-20261110T105837Z-39c33a83",
+ "recheck_agreement": {
+  "agree": true,
+  "differences": [],
+  "principal_run_id": "principal-20261110T105836Z-39d6c327",
+  "recheck_run_id": "recheck-20261110T105837Z-39c33a83"
+ },
+ "reductions": {
+  "false_negative": "reduce-20261110T105839Z-a7b1aadf",
+  "false_positive": "reduce-20261110T105841Z-4c5a5434"
+ },
+ "seeded_control": {
+  "evaluated": true,
+  "exact": true,
+  "incomplete_rules": [],
+  "missing_from_observed": [],
+  "not_predicted": [],
+  "observed_pairs": 444,
+  "predicted_fn": 340,
+  "predicted_fp": 104,
+  "predicted_pairs": 444,
+  "profile": "seeded_mapping_fault",
+  "unaffected_rules_unchanged": {
+   "R04": true,
+   "R07": true,
+   "R09": true,
+   "R12": true
+  }
+ },
+ "unknown_ids_returned": 0,
+ "verifier": {
+  "principal-002": {
+   "bundle": "principal-002",
+   "exit_code": 0,
+   "kind": "principal",
+   "problems": [],
+   "recomputed_verdict": "pass",
+   "valid": true
+  },
+  "recheck-002": {
+   "bundle": "recheck-002",
+   "exit_code": 0,
+   "kind": "recheck",
+   "problems": [],
+   "recomputed_verdict": "pass",
+   "valid": true
+  },
+  "reduced-fn-002": {
+   "bundle": "reduced-fn-002",
+   "exit_code": 0,
+   "kind": "reduce",
+   "problems": [],
+   "recomputed_verdict": "pass",
+   "valid": true
+  },
+  "reduced-fp-002": {
+   "bundle": "reduced-fp-002",
+   "exit_code": 0,
+   "kind": "reduce",
+   "problems": [],
+   "recomputed_verdict": "pass",
+   "valid": true
+  }
+ }
+}

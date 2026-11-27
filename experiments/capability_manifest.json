@@ -1,0 +1,20 @@
+{
+ "version": "1",
+ "logsource": {"product": "windows", "category": "process_creation"},
+ "fields": {
+  "EventID": {"column": "event_code", "type": "integer", "range": [0, 65535]},
+  "Image": {"column": "image", "type": "ascii_text"},
+  "ParentImage": {"column": "parent_image", "type": "ascii_text"},
+  "CommandLine": {"column": "command_line", "type": "ascii_text"},
+  "User": {"column": "user_name", "type": "ascii_text"}
+ },
+ "values": ["ascii printable text without * or ? or a double backslash", "yaml integer for EventID only", "null as a single plain value"],
+ "modifiers": ["none", "contains", "startswith", "endswith", "contains|all with 2 or more values"],
+ "selections": ["map of field items, joined with and", "list of values on one field, joined with or"],
+ "condition": ["selection names", "and", "or", "not", "parentheses", "all of <prefix>*"],
+ "precedence": "not, then and, then or",
+ "text_compare": "ascii case insensitive, otherwise exact. no trimming, tokenizing, path or unicode normalization",
+ "integer_compare": "typed, EventID 1 only matches the stored integer 1",
+ "missing_and_null": "a comparison on an absent or null field is false. field: null is true for absent or explicit null. empty text is a value",
+ "not_supported": ["re", "exists", "cased", "windash and other expanding modifiers", "user wildcards and escapes", "list of maps", "keyword search", "1 of / any of / all of them", "aggregation", "correlation", "non ascii literals", "fields outside the five above", "logsources other than windows process_creation"]
+}

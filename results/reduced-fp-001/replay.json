@@ -1,0 +1,18 @@
+{
+ "agrees": true,
+ "errors": {},
+ "expected": {
+  "baseline": [],
+  "corrected": [],
+  "seeded": [
+   "E011"
+  ]
+ },
+ "observed": {
+  "baseline": [],
+  "corrected": [],
+  "seeded": [
+   "E011"
+  ]
+ }
+}

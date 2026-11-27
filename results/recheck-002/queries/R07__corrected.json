@@ -1,0 +1,59 @@
+{
+ "conversion": {
+  "error": null,
+  "query_count": 1,
+  "sql_sha256": "974fc6183dacef33fa03ad33d8c21326a986713369f038cce6ec5b634da17c20",
+  "status": "ok",
+  "warnings": []
+ },
+ "converter_options": {
+  "collate_nocase": false,
+  "table": "events"
+ },
+ "error": null,
+ "execution": {
+  "columns": [
+   "event_id",
+   "source_product",
+   "source_category",
+   "event_code",
+   "image",
+   "parent_image",
+   "command_line",
+   "user_name"
+  ],
+  "elapsed_ms": 0.527,
+  "error": null,
+  "progress_calls": 2,
+  "returned_ids": [
+   "E032",
+   "E033",
+   "E036",
+   "E037",
+   "E042",
+   "E032.T01",
+   "E032.T02",
+   "E032.T03",
+   "E033.T01",
+   "E033.T02",
+   "E033.T03",
+   "E036.T01",
+   "E036.T02",
+   "E036.T03",
+   "E037.T01",
+   "E037.T02",
+   "E037.T03",
+   "E042.T01",
+   "E042.T02",
+   "E042.T03"
+  ],
+  "status": "ok"
+ },
+ "pipeline_path": "experiments/profiles/corrected.yml",
+ "pipeline_sha256": "2e82f6b88111631e6821d09ce5176629f332a96e7b51222501450173c71d5d42",
+ "profile": "corrected",
+ "rule": "R07",
+ "rule_path": "fixtures/rules/R07.yml",
+ "rule_sha256": "11a0b99d761087919476f92e9e2abb2902d9b8c8962920f0cc2406ef818ff720",
+ "status": "ok"
+}

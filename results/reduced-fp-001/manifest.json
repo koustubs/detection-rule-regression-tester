@@ -1,0 +1,68 @@
+{
+ "accepted_moves": 11,
+ "attempts": 36,
+ "budget": 300,
+ "direction": "false_positive",
+ "exhausted": true,
+ "finished": {
+  "ist_date": "2026-11-10",
+  "utc": "2026-11-09T22:28:16Z"
+ },
+ "from_run": {
+  "dir": "principal-001",
+  "run_id": "principal-20261109T222813Z-00932efc"
+ },
+ "guarantee": "no single move from the declared set succeeded on the final case",
+ "kind": "reduce",
+ "label_note": "the reduced case is labelled by the reference model, anchored to the original hand label, not by a new hand label",
+ "profiles": {
+  "baseline": "4d9cd04759ab80e8df8e157bcb048674dc260f9b4b44c97268b8f1a1a76404ce",
+  "corrected": "2e82f6b88111631e6821d09ce5176629f332a96e7b51222501450173c71d5d42",
+  "seeded": "c2691a0e352f8ca896b2a31d806d5a07437e0cd87b2d8ecad24a3b9004303894"
+ },
+ "project": "P19",
+ "replay_agrees": true,
+ "run_id": "reduce-20261109T222816Z-1313ff8c",
+ "runtime": {
+  "implementation": "CPython",
+  "lock_sha256": "fe5ca46cc069c163b233b36d9884bc12bb8527e22b44a4bc31a9f43832f61324",
+  "machine": "AMD64",
+  "packages": {
+   "pysigma": "2.0.3",
+   "pysigma-backend-sqlite": "2.1.1",
+   "pyyaml": "6.0.3"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.12",
+  "sqlite_runtime": "3.51.1"
+ },
+ "size": {
+  "original": 80,
+  "reduced": 22
+ },
+ "source": {
+  "git": {
+   "head": "2b98373af255d2cff45acf4d5970d3370877e5ce",
+   "source_clean": true
+  },
+  "tree": {
+   "file_count": 84,
+   "sha256": "f23dca0eb0069569c8168d2489613713c6cd147d24ca611865ce27b3d4217792"
+  }
+ },
+ "started": {
+  "ist_date": "2026-11-10",
+  "utc": "2026-11-09T22:28:16Z"
+ },
+ "verdict": "pass",
+ "witness": {
+  "event_id": "E011",
+  "manual_label": false,
+  "rule": "R08",
+  "why": "child image is other.exe and user is not empty, parent is probe.exe"
+ },
+ "worker": {
+  "killed_on_timeout": 0,
+  "started": 1
+ }
+}

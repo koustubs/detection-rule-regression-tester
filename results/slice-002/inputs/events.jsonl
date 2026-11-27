@@ -1,0 +1,3 @@
+{"event_id": "S-POS", "source": {"product": "windows", "category": "process_creation"}, "fields": {"EventID": 1, "Image": "C:\\Lab\\probe.exe", "ParentImage": "C:\\Lab\\launcher.exe"}}
+{"event_id": "S-NEG", "source": {"product": "windows", "category": "process_creation"}, "fields": {"EventID": 1, "Image": "C:\\Lab\\other.exe", "ParentImage": "C:\\Lab\\probe.exe"}}
+{"event_id": "S-OUT", "source": {"product": "linux", "category": "process_creation"}, "fields": {"EventID": 1, "Image": "C:\\Lab\\probe.exe", "ParentImage": "C:\\Lab\\probe.exe"}}

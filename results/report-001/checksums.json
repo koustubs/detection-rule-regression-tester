@@ -1,0 +1,7 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "report.json": "9e0bb5d327cbc5853f3b3ff8169b576f61f6bf9da1b343422aa0f52114b31060",
+  "report.md": "91d2c2303bc8375898de0af48d5f30ea41959c5101813767eb19975ef1650407"
+ }
+}

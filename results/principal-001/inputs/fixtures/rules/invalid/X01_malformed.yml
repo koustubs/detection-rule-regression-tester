@@ -1,0 +1,8 @@
+title: p19 X01 malformed
+id: c58b364f-22f6-47ca-acfb-ddab36f0207c
+status: test
+logsource: {product: windows, category: process_creation
+detection:
+    selection:
+        Image|endswith: '\probe.exe'
+    condition: selection
